@@ -9,6 +9,7 @@ UC4 - Delete Contact
 UC5 - Multiple Contacts
 UC6 - Multiple Address Books
 UC7 - Prevent Duplicate Contacts
+UC8 - Search Contacts by City or State
 """
 
 from models.contact import Contact
@@ -23,7 +24,6 @@ def main():
     address_book_service = AddressBookService()
     contact_service = ContactService()
 
-    # Initially no address book is selected
     current_address_book = None
 
     while True:
@@ -36,15 +36,19 @@ def main():
         print("5. Edit Contact")
         print("6. Delete Contact")
         print("7. Display Contacts")
-        print("8. Exit")
+        print("8. Search Contacts by City")
+        print("9. Search Contacts by State")
+        print("10. Exit")
 
         choice = input("Enter your choice: ")
 
-        # UC6: Create a new address book
+        # UC6: Create Address Book
         if choice == "1":
 
             name = input("Enter Address Book Name: ")
+
             result = address_book_service.create_address_book(name)
+
             if result == "empty_name":
                 print("\nAddress book name cannot be empty!")
             elif result == "duplicate":
@@ -52,12 +56,14 @@ def main():
             else:
                 print(f"\nAddress book '{name.strip()}' created successfully!")
 
-        # UC6: Display all address book names
+        # UC6: View Address Books
         elif choice == "2":
 
-            display_address_books(address_book_service.list_address_books())
+            display_address_books(
+                address_book_service.list_address_books()
+            )
 
-        # UC6: Select an address book
+        # UC6: Select Address Book
         elif choice == "3":
 
             name = input("Enter Address Book Name to Select: ")
@@ -70,7 +76,7 @@ def main():
             else:
                 print("\nAddress book not found!")
 
-        # UC2 and UC5: Add Contact
+        # UC2, UC5 and UC7: Add Contact
         elif choice == "4":
 
             if current_address_book is None:
@@ -99,7 +105,10 @@ def main():
                 email
             )
 
-            result = contact_service.add_contact(current_address_book, contact)
+            result = contact_service.add_contact(
+                current_address_book, contact
+            )
+
             if result == "invalid":
                 print("\nInvalid contact object!")
             elif result == "duplicate":
@@ -124,11 +133,13 @@ def main():
             contact = contact_service.find_contact(
                 current_address_book, first_name, last_name
             )
+
             if contact is None:
                 print("\nContact not found!")
                 continue
 
             print("\nContact found! Enter updated details.")
+
             address = input("Enter New Address: ")
             city = input("Enter New City: ")
             state = input("Enter New State: ")
@@ -137,8 +148,15 @@ def main():
             email = input("Enter New Email: ")
 
             contact_service.edit_contact(
-                contact, address, city, state, zip_code, phone_number, email
+                contact,
+                address,
+                city,
+                state,
+                zip_code,
+                phone_number,
+                email
             )
+
             print("\nContact updated successfully!")
 
         # UC4: Delete Contact
@@ -153,53 +171,102 @@ def main():
 
             if not contact_service.list_contacts(current_address_book):
                 print("\nAddress Book is empty!")
+
             elif contact_service.delete_contact(
                     current_address_book, first_name, last_name):
                 print("\nContact deleted successfully!")
+
             else:
                 print("\nContact not found!")
 
-        # UC5: Display all contacts
+        # UC5: Display Contacts
         elif choice == "7":
 
             if current_address_book is None:
                 print("\nPlease select an address book first!")
                 continue
 
-            display_contacts(contact_service.list_contacts(current_address_book))
+            display_contacts(
+                contact_service.list_contacts(current_address_book)
+            )
 
+        # UC8: Search Contacts by City
         elif choice == "8":
+
+            city = input("Enter City to Search: ")
+
+            results = address_book_service.search_by_city(city)
+
+            display_search_results(results)
+
+        # UC8: Search Contacts by State
+        elif choice == "9":
+
+            state = input("Enter State to Search: ")
+
+            results = address_book_service.search_by_state(state)
+
+            display_search_results(results)
+
+        # Exit
+        elif choice == "10":
 
             print("\nExiting Address Book Program.")
             break
 
         else:
-
             print("\nInvalid choice! Please try again.")
 
 
+# Display all address book names
 def display_address_books(names):
+
     if not names:
         print("\nNo address books available!")
         return
 
     print("\n----- Available Address Books -----")
+
     for index, name in enumerate(names, start=1):
         print(f"{index}. {name}")
 
 
+# Display contacts from selected address book
 def display_contacts(contacts):
+
     if not contacts:
         print("\nAddress Book is empty!")
         return
 
     print("\n===== All Contacts =====")
+
     for index, contact in enumerate(contacts, start=1):
         print(f"\nContact {index}")
         display_contact(contact)
 
 
+# UC8: Display matching contacts from all address books
+def display_search_results(results):
+
+    if not results:
+        print("\nNo matching contacts found!")
+        return
+
+    print("\n===== Search Results =====")
+
+    for index, (book_name, contact) in enumerate(results, start=1):
+
+        print(f"\nResult {index}")
+        print("Address Book:", book_name)
+
+        display_contact(contact)
+
+    print(f"\nTotal matching contacts: {len(results)}")
+
+
+# Display details of one contact
 def display_contact(contact):
+
     print("\n----- Contact Details -----")
     print("First Name  :", contact.first_name)
     print("Last Name   :", contact.last_name)
