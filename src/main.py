@@ -12,6 +12,7 @@ UC7 - Prevent Duplicate Contacts
 UC8 - Search Contacts by City or State
 UC9 - View Persons by City or State
 UC10 - Count Contacts by City or State
+UC11 - Sort Contacts Alphabetically by Name
 """
 
 from models.contact import Contact
@@ -44,7 +45,8 @@ def main():
         print("11. View Persons by State")
         print("12. Count Contacts by City")
         print("13. Count Contacts by State")
-        print("14. Exit")
+        print("14. Sort Contacts by Name")
+        print("15. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -264,8 +266,22 @@ def main():
 
             print(f"\nNumber of contacts in {state.strip()}: {count}")
 
-        # Exit
+        # UC11: Sort Contacts Alphabetically by Name
         elif choice == "14":
+
+            if current_address_book is None:
+                print("\nPlease select an address book first!")
+                continue
+
+            sorted_contacts = contact_service.sort_contacts_by_name(
+                current_address_book
+            )
+
+            print("\n----- Contacts Sorted by Name -----")
+            display_contacts(sorted_contacts)
+
+        # Exit
+        elif choice == "15":
 
             print("\nExiting Address Book Program.")
             break
@@ -287,7 +303,7 @@ def display_address_books(names):
         print(f"{index}. {name}")
 
 
-# Display Contacts from selected Address Book
+# Display Contacts from the selected Address Book
 def display_contacts(contacts):
 
     if not contacts:
@@ -297,6 +313,7 @@ def display_contacts(contacts):
     print("\n===== All Contacts =====")
 
     for index, contact in enumerate(contacts, start=1):
+
         print(f"\nContact {index}")
         display_contact(contact)
 
@@ -321,18 +338,10 @@ def display_search_results(results):
     print(f"\nTotal matching contacts: {len(results)}")
 
 
-# Display one Contact
+# Display one Contact using its __str__() method
 def display_contact(contact):
 
-    print("\n----- Contact Details -----")
-    print("First Name  :", contact.first_name)
-    print("Last Name   :", contact.last_name)
-    print("Address     :", contact.address)
-    print("City        :", contact.city)
-    print("State       :", contact.state)
-    print("ZIP Code    :", contact.zip_code)
-    print("Phone Number:", contact.phone_number)
-    print("Email       :", contact.email)
+    print(contact)
 
 
 if __name__ == "__main__":
