@@ -1,6 +1,9 @@
 
 """
-UC1: Create a Contact in Address Book.
+UC7: Prevent duplicate contacts using __eq__().
+
+Two contacts are considered equal if their
+first name and last name are the same.
 """
 
 
@@ -17,6 +20,20 @@ class Contact:
         self.zip_code = zip_code
         self.phone_number = phone_number
         self.email = email
+
+    # UC7: Override equality comparison
+    def __eq__(self, other):
+
+        if not isinstance(other, Contact):
+            return NotImplemented
+
+        return (
+            self.first_name.strip().lower()
+            == other.first_name.strip().lower()
+            and
+            self.last_name.strip().lower()
+            == other.last_name.strip().lower()
+        )
 
     def display_contact(self):
         print("\n----- Contact Details -----")

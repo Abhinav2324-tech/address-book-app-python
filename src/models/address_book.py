@@ -1,11 +1,12 @@
 
 """
-UC5: Maintain multiple contacts using a Python list.
+UC7: Prevent duplicate contacts in an Address Book.
 
 Preserves:
 UC2 - Add Contact
 UC3 - Edit Contact
 UC4 - Delete Contact
+UC5 - Multiple Contacts
 """
 
 from models.contact import Contact
@@ -14,17 +15,22 @@ from models.contact import Contact
 class AddressBook:
 
     def __init__(self):
-        # An empty list to store Contact objects
         self.contacts = []
 
-    # UC2 and UC5: Add multiple contacts
+    # UC2, UC5 and UC7: Add a contact without duplicates
     def add_contact(self, contact):
 
-        if isinstance(contact, Contact):
-            self.contacts.append(contact)
-            print("\nContact added successfully!")
-        else:
+        if not isinstance(contact, Contact):
             print("\nInvalid contact object!")
+            return
+
+        # Check whether the person already exists
+        if contact in self.contacts:
+            print("\nDuplicate contact! Person already exists.")
+            return
+
+        self.contacts.append(contact)
+        print("\nContact added successfully!")
 
     # UC3: Edit an existing contact by name
     def edit_contact(self, first_name, last_name):
@@ -33,11 +39,12 @@ class AddressBook:
             print("\nAddress Book is empty!")
             return
 
-        # Search through all stored contacts
         for contact in self.contacts:
 
-            if (contact.first_name.lower() == first_name.lower()
-                    and contact.last_name.lower() == last_name.lower()):
+            if (contact.first_name.strip().lower()
+                    == first_name.strip().lower()
+                    and contact.last_name.strip().lower()
+                    == last_name.strip().lower()):
 
                 print("\nContact found! Enter updated details.")
 
@@ -53,27 +60,27 @@ class AddressBook:
 
         print("\nContact not found!")
 
-    # UC4: Delete an existing contact by name
+    # UC4: Delete a contact by name
     def delete_contact(self, first_name, last_name):
 
         if not self.contacts:
             print("\nAddress Book is empty!")
             return
 
-        # Search for the matching contact
         for contact in self.contacts:
 
-            if (contact.first_name.lower() == first_name.lower()
-                    and contact.last_name.lower() == last_name.lower()):
+            if (contact.first_name.strip().lower()
+                    == first_name.strip().lower()
+                    and contact.last_name.strip().lower()
+                    == last_name.strip().lower()):
 
                 self.contacts.remove(contact)
-
                 print("\nContact deleted successfully!")
                 return
 
         print("\nContact not found!")
 
-    # Display all contacts
+    # UC5: Display all contacts
     def display_contacts(self):
 
         if not self.contacts:
