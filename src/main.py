@@ -11,6 +11,7 @@ UC6 - Multiple Address Books
 UC7 - Prevent Duplicate Contacts
 UC8 - Search Contacts by City or State
 UC9 - View Persons by City or State
+UC10 - Count Contacts by City or State
 """
 
 from models.contact import Contact
@@ -41,7 +42,9 @@ def main():
         print("9. Search Contacts by State")
         print("10. View Persons by City")
         print("11. View Persons by State")
-        print("12. Exit")
+        print("12. Count Contacts by City")
+        print("13. Count Contacts by State")
+        print("14. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -81,7 +84,7 @@ def main():
             else:
                 print("\nAddress book not found!")
 
-        # UC2, UC5 and UC7: Add Contact
+        # UC2, UC5, UC7: Add Contact
         elif choice == "4":
 
             if current_address_book is None:
@@ -195,7 +198,7 @@ def main():
                 contact_service.list_contacts(current_address_book)
             )
 
-        # UC8: Search Contacts by City
+        # UC8: Search by City
         elif choice == "8":
 
             city = input("Enter City to Search: ")
@@ -204,7 +207,7 @@ def main():
 
             display_search_results(results)
 
-        # UC8: Search Contacts by State
+        # UC8: Search by State
         elif choice == "9":
 
             state = input("Enter State to Search: ")
@@ -243,8 +246,26 @@ def main():
 
             display_search_results(results)
 
-        # Exit
+        # UC10: Count Contacts by City
         elif choice == "12":
+
+            city = input("Enter City to Count: ")
+
+            count = address_book_service.count_by_city(city)
+
+            print(f"\nNumber of contacts in {city.strip()}: {count}")
+
+        # UC10: Count Contacts by State
+        elif choice == "13":
+
+            state = input("Enter State to Count: ")
+
+            count = address_book_service.count_by_state(state)
+
+            print(f"\nNumber of contacts in {state.strip()}: {count}")
+
+        # Exit
+        elif choice == "14":
 
             print("\nExiting Address Book Program.")
             break
@@ -253,7 +274,7 @@ def main():
             print("\nInvalid choice! Please try again.")
 
 
-# Display all address book names
+# Display available Address Books
 def display_address_books(names):
 
     if not names:
@@ -266,7 +287,7 @@ def display_address_books(names):
         print(f"{index}. {name}")
 
 
-# Display contacts from selected address book
+# Display Contacts from selected Address Book
 def display_contacts(contacts):
 
     if not contacts:
@@ -280,7 +301,7 @@ def display_contacts(contacts):
         display_contact(contact)
 
 
-# Display results for UC8 and UC9
+# Display search and view results
 def display_search_results(results):
 
     if not results:
@@ -300,7 +321,7 @@ def display_search_results(results):
     print(f"\nTotal matching contacts: {len(results)}")
 
 
-# Display a single contact
+# Display one Contact
 def display_contact(contact):
 
     print("\n----- Contact Details -----")
