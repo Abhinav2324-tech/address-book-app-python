@@ -1,6 +1,11 @@
 
 """
-UC4: Delete an existing contact using the person's name.
+UC5: Maintain multiple contacts using a Python list.
+
+Preserves:
+UC2 - Add Contact
+UC3 - Edit Contact
+UC4 - Delete Contact
 """
 
 from models.contact import Contact
@@ -9,13 +14,14 @@ from models.contact import Contact
 class AddressBook:
 
     def __init__(self):
-        self.contact = None
+        # An empty list to store Contact objects
+        self.contacts = []
 
-    # UC2: Add a contact
+    # UC2 and UC5: Add multiple contacts
     def add_contact(self, contact):
 
         if isinstance(contact, Contact):
-            self.contact = contact
+            self.contacts.append(contact)
             print("\nContact added successfully!")
         else:
             print("\nInvalid contact object!")
@@ -23,47 +29,59 @@ class AddressBook:
     # UC3: Edit an existing contact by name
     def edit_contact(self, first_name, last_name):
 
-        if self.contact is None:
+        if not self.contacts:
             print("\nAddress Book is empty!")
             return
 
-        if (self.contact.first_name.lower() == first_name.lower()
-                and self.contact.last_name.lower() == last_name.lower()):
+        # Search through all stored contacts
+        for contact in self.contacts:
 
-            print("\nContact found! Enter updated details.")
+            if (contact.first_name.lower() == first_name.lower()
+                    and contact.last_name.lower() == last_name.lower()):
 
-            self.contact.address = input("Enter New Address: ")
-            self.contact.city = input("Enter New City: ")
-            self.contact.state = input("Enter New State: ")
-            self.contact.zip_code = input("Enter New ZIP Code: ")
-            self.contact.phone_number = input("Enter New Phone Number: ")
-            self.contact.email = input("Enter New Email: ")
+                print("\nContact found! Enter updated details.")
 
-            print("\nContact updated successfully!")
+                contact.address = input("Enter New Address: ")
+                contact.city = input("Enter New City: ")
+                contact.state = input("Enter New State: ")
+                contact.zip_code = input("Enter New ZIP Code: ")
+                contact.phone_number = input("Enter New Phone Number: ")
+                contact.email = input("Enter New Email: ")
 
-        else:
-            print("\nContact not found!")
+                print("\nContact updated successfully!")
+                return
+
+        print("\nContact not found!")
 
     # UC4: Delete an existing contact by name
     def delete_contact(self, first_name, last_name):
 
-        if self.contact is None:
+        if not self.contacts:
             print("\nAddress Book is empty!")
             return
 
-        if (self.contact.first_name.lower() == first_name.lower()
-                and self.contact.last_name.lower() == last_name.lower()):
+        # Search for the matching contact
+        for contact in self.contacts:
 
-            self.contact = None
-            print("\nContact deleted successfully!")
+            if (contact.first_name.lower() == first_name.lower()
+                    and contact.last_name.lower() == last_name.lower()):
 
-        else:
-            print("\nContact not found!")
+                self.contacts.remove(contact)
 
-    # Display the stored contact
+                print("\nContact deleted successfully!")
+                return
+
+        print("\nContact not found!")
+
+    # Display all contacts
     def display_contacts(self):
 
-        if self.contact is None:
+        if not self.contacts:
             print("\nAddress Book is empty!")
-        else:
-            self.contact.display_contact()
+            return
+
+        print("\n===== All Contacts =====")
+
+        for index, contact in enumerate(self.contacts, start=1):
+            print(f"\nContact {index}")
+            contact.display_contact()

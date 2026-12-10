@@ -1,12 +1,12 @@
 
 """
-UC4: Address Book Application
+UC5: Address Book Application
 
-Features:
 UC1 - Create Contact
 UC2 - Add Contact
 UC3 - Edit Contact
 UC4 - Delete Contact
+UC5 - Add Multiple Contacts
 """
 
 from models.contact import Contact
@@ -25,7 +25,7 @@ def main():
         print("1. Add Contact")
         print("2. Edit Contact")
         print("3. Delete Contact")
-        print("4. Display Contact")
+        print("4. Display All Contacts")
         print("5. Exit")
 
         choice = input("Enter your choice: ")
