@@ -1,6 +1,6 @@
 
 """
-UC3: Edit an existing contact using the person's name.
+UC4: Delete an existing contact using the person's name.
 """
 
 from models.contact import Contact
@@ -13,21 +13,20 @@ class AddressBook:
 
     # UC2: Add a contact
     def add_contact(self, contact):
+
         if isinstance(contact, Contact):
             self.contact = contact
             print("\nContact added successfully!")
         else:
-            print("Invalid contact object!")
+            print("\nInvalid contact object!")
 
-    # UC3: Edit existing contact by name
+    # UC3: Edit an existing contact by name
     def edit_contact(self, first_name, last_name):
 
-        # Check whether a contact exists
         if self.contact is None:
             print("\nAddress Book is empty!")
             return
 
-        # Find the contact using first and last name
         if (self.contact.first_name.lower() == first_name.lower()
                 and self.contact.last_name.lower() == last_name.lower()):
 
@@ -45,8 +44,25 @@ class AddressBook:
         else:
             print("\nContact not found!")
 
+    # UC4: Delete an existing contact by name
+    def delete_contact(self, first_name, last_name):
+
+        if self.contact is None:
+            print("\nAddress Book is empty!")
+            return
+
+        if (self.contact.first_name.lower() == first_name.lower()
+                and self.contact.last_name.lower() == last_name.lower()):
+
+            self.contact = None
+            print("\nContact deleted successfully!")
+
+        else:
+            print("\nContact not found!")
+
     # Display the stored contact
     def display_contacts(self):
+
         if self.contact is None:
             print("\nAddress Book is empty!")
         else:

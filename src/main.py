@@ -1,6 +1,12 @@
 
 """
-UC3: Edit an existing contact by name.
+UC4: Address Book Application
+
+Features:
+UC1 - Create Contact
+UC2 - Add Contact
+UC3 - Edit Contact
+UC4 - Delete Contact
 """
 
 from models.contact import Contact
@@ -11,51 +17,75 @@ def main():
 
     print("Welcome to Address Book Program")
 
-    # Create Address Book object
     address_book = AddressBook()
 
-    # UC2: Add a contact
-    print("\nEnter Contact Details")
+    while True:
 
-    first_name = input("Enter First Name: ")
-    last_name = input("Enter Last Name: ")
-    address = input("Enter Address: ")
-    city = input("Enter City: ")
-    state = input("Enter State: ")
-    zip_code = input("Enter ZIP Code: ")
-    phone_number = input("Enter Phone Number: ")
-    email = input("Enter Email: ")
+        print("\n----- Address Book Menu -----")
+        print("1. Add Contact")
+        print("2. Edit Contact")
+        print("3. Delete Contact")
+        print("4. Display Contact")
+        print("5. Exit")
 
-    contact = Contact(
-        first_name,
-        last_name,
-        address,
-        city,
-        state,
-        zip_code,
-        phone_number,
-        email
-    )
+        choice = input("Enter your choice: ")
 
-    address_book.add_contact(contact)
+        if choice == "1":
 
-    print("\n----- Original Contact -----")
-    address_book.display_contacts()
+            print("\nEnter Contact Details")
 
-    # UC3: Edit a contact
-    print("\n----- Edit Contact -----")
+            first_name = input("Enter First Name: ")
+            last_name = input("Enter Last Name: ")
+            address = input("Enter Address: ")
+            city = input("Enter City: ")
+            state = input("Enter State: ")
+            zip_code = input("Enter ZIP Code: ")
+            phone_number = input("Enter Phone Number: ")
+            email = input("Enter Email: ")
 
-    search_first_name = input("Enter First Name to Search: ")
-    search_last_name = input("Enter Last Name to Search: ")
+            contact = Contact(
+                first_name,
+                last_name,
+                address,
+                city,
+                state,
+                zip_code,
+                phone_number,
+                email
+            )
 
-    address_book.edit_contact(
-        search_first_name,
-        search_last_name
-    )
+            address_book.add_contact(contact)
 
-    # Display contact after editing
-    print("\n----- Contact After Editing -----")
-    address_book.display_contacts()
+        elif choice == "2":
+
+            print("\n----- Edit Contact -----")
+
+            first_name = input("Enter First Name to Search: ")
+            last_name = input("Enter Last Name to Search: ")
+
+            address_book.edit_contact(first_name, last_name)
+
+        elif choice == "3":
+
+            print("\n----- Delete Contact -----")
+
+            first_name = input("Enter First Name to Delete: ")
+            last_name = input("Enter Last Name to Delete: ")
+
+            address_book.delete_contact(first_name, last_name)
+
+        elif choice == "4":
+
+            address_book.display_contacts()
+
+        elif choice == "5":
+
+            print("\nExiting Address Book Program.")
+            break
+
+        else:
+
+            print("\nInvalid choice! Please try again.")
 
 
 if __name__ == "__main__":
