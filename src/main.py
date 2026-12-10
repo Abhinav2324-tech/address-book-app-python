@@ -1,6 +1,6 @@
 
 """
-UC2: Add a New Contact Using Console Input.
+UC3: Edit an existing contact by name.
 """
 
 from models.contact import Contact
@@ -11,12 +11,12 @@ def main():
 
     print("Welcome to Address Book Program")
 
-    # Create an AddressBook object
+    # Create Address Book object
     address_book = AddressBook()
 
+    # UC2: Add a contact
     print("\nEnter Contact Details")
 
-    # Accept details from the user
     first_name = input("Enter First Name: ")
     last_name = input("Enter Last Name: ")
     address = input("Enter Address: ")
@@ -26,7 +26,6 @@ def main():
     phone_number = input("Enter Phone Number: ")
     email = input("Enter Email: ")
 
-    # Create a Contact object
     contact = Contact(
         first_name,
         last_name,
@@ -38,10 +37,24 @@ def main():
         email
     )
 
-    # Add contact to Address Book
     address_book.add_contact(contact)
 
-    # Display saved contact
+    print("\n----- Original Contact -----")
+    address_book.display_contacts()
+
+    # UC3: Edit a contact
+    print("\n----- Edit Contact -----")
+
+    search_first_name = input("Enter First Name to Search: ")
+    search_last_name = input("Enter Last Name to Search: ")
+
+    address_book.edit_contact(
+        search_first_name,
+        search_last_name
+    )
+
+    # Display contact after editing
+    print("\n----- Contact After Editing -----")
     address_book.display_contacts()
 
 
