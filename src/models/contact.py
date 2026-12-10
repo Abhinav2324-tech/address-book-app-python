@@ -34,14 +34,3 @@ class Contact:
             self.last_name.strip().lower()
             == other.last_name.strip().lower()
         )
-
-    def display_contact(self):
-        print("\n----- Contact Details -----")
-        print("First Name  :", self.first_name)
-        print("Last Name   :", self.last_name)
-        print("Address     :", self.address)
-        print("City        :", self.city)
-        print("State       :", self.state)
-        print("ZIP Code    :", self.zip_code)
-        print("Phone Number:", self.phone_number)
-        print("Email       :", self.email)
