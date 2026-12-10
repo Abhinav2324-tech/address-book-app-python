@@ -2,17 +2,18 @@
 """
 Address Book Application
 
-UC1 - Create Contact
-UC2 - Add Contact
-UC3 - Edit Contact
-UC4 - Delete Contact
-UC5 - Multiple Contacts
-UC6 - Multiple Address Books
-UC7 - Prevent Duplicate Contacts
-UC8 - Search Contacts by City or State
-UC9 - View Persons by City or State
+UC1  - Create Contact
+UC2  - Add Contact
+UC3  - Edit Contact
+UC4  - Delete Contact
+UC5  - Multiple Contacts
+UC6  - Multiple Address Books
+UC7  - Prevent Duplicate Contacts
+UC8  - Search Contacts by City or State
+UC9  - View Persons by City or State
 UC10 - Count Contacts by City or State
-UC11 - Sort Contacts Alphabetically by Name
+UC11 - Sort Contacts by Name
+UC12 - Sort Contacts by City, State or ZIP
 """
 
 from models.contact import Contact
@@ -46,7 +47,10 @@ def main():
         print("12. Count Contacts by City")
         print("13. Count Contacts by State")
         print("14. Sort Contacts by Name")
-        print("15. Exit")
+        print("15. Sort Contacts by City")
+        print("16. Sort Contacts by State")
+        print("17. Sort Contacts by ZIP")
+        print("18. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -266,7 +270,7 @@ def main():
 
             print(f"\nNumber of contacts in {state.strip()}: {count}")
 
-        # UC11: Sort Contacts Alphabetically by Name
+        # UC11: Sort Contacts by Name
         elif choice == "14":
 
             if current_address_book is None:
@@ -280,8 +284,50 @@ def main():
             print("\n----- Contacts Sorted by Name -----")
             display_contacts(sorted_contacts)
 
-        # Exit
+        # UC12: Sort Contacts by City
         elif choice == "15":
+
+            if current_address_book is None:
+                print("\nPlease select an address book first!")
+                continue
+
+            sorted_contacts = contact_service.sort_contacts_by_city(
+                current_address_book
+            )
+
+            print("\n----- Contacts Sorted by City -----")
+            display_contacts(sorted_contacts)
+
+        # UC12: Sort Contacts by State
+        elif choice == "16":
+
+            if current_address_book is None:
+                print("\nPlease select an address book first!")
+                continue
+
+            sorted_contacts = contact_service.sort_contacts_by_state(
+                current_address_book
+            )
+
+            print("\n----- Contacts Sorted by State -----")
+            display_contacts(sorted_contacts)
+
+        # UC12: Sort Contacts by ZIP
+        elif choice == "17":
+
+            if current_address_book is None:
+                print("\nPlease select an address book first!")
+                continue
+
+            sorted_contacts = contact_service.sort_contacts_by_zip(
+                current_address_book
+            )
+
+            print("\n----- Contacts Sorted by ZIP -----")
+            display_contacts(sorted_contacts)
+
+        # Exit
+        elif choice == "18":
 
             print("\nExiting Address Book Program.")
             break
@@ -303,7 +349,7 @@ def display_address_books(names):
         print(f"{index}. {name}")
 
 
-# Display Contacts from the selected Address Book
+# Display Contacts from selected Address Book
 def display_contacts(contacts):
 
     if not contacts:
@@ -338,7 +384,7 @@ def display_search_results(results):
     print(f"\nTotal matching contacts: {len(results)}")
 
 
-# Display one Contact using its __str__() method
+# Display Contact using the UC11 __str__() method
 def display_contact(contact):
 
     print(contact)
