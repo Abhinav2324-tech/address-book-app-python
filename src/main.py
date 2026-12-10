@@ -10,6 +10,7 @@ UC5 - Multiple Contacts
 UC6 - Multiple Address Books
 UC7 - Prevent Duplicate Contacts
 UC8 - Search Contacts by City or State
+UC9 - View Persons by City or State
 """
 
 from models.contact import Contact
@@ -38,7 +39,9 @@ def main():
         print("7. Display Contacts")
         print("8. Search Contacts by City")
         print("9. Search Contacts by State")
-        print("10. Exit")
+        print("10. View Persons by City")
+        print("11. View Persons by State")
+        print("12. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -54,7 +57,9 @@ def main():
             elif result == "duplicate":
                 print("\nAddress book already exists!")
             else:
-                print(f"\nAddress book '{name.strip()}' created successfully!")
+                print(
+                    f"\nAddress book '{name.strip()}' created successfully!"
+                )
 
         # UC6: View Address Books
         elif choice == "2":
@@ -208,8 +213,38 @@ def main():
 
             display_search_results(results)
 
-        # Exit
+        # UC9: View Persons by City
         elif choice == "10":
+
+            city = input("Enter City to View: ")
+
+            city_dictionary = (
+                address_book_service.get_city_person_dictionary()
+            )
+
+            results = city_dictionary.get(
+                city.strip().lower(), []
+            )
+
+            display_search_results(results)
+
+        # UC9: View Persons by State
+        elif choice == "11":
+
+            state = input("Enter State to View: ")
+
+            state_dictionary = (
+                address_book_service.get_state_person_dictionary()
+            )
+
+            results = state_dictionary.get(
+                state.strip().lower(), []
+            )
+
+            display_search_results(results)
+
+        # Exit
+        elif choice == "12":
 
             print("\nExiting Address Book Program.")
             break
@@ -245,7 +280,7 @@ def display_contacts(contacts):
         display_contact(contact)
 
 
-# UC8: Display matching contacts from all address books
+# Display results for UC8 and UC9
 def display_search_results(results):
 
     if not results:
@@ -254,7 +289,8 @@ def display_search_results(results):
 
     print("\n===== Search Results =====")
 
-    for index, (book_name, contact) in enumerate(results, start=1):
+    for index, (book_name, contact) in enumerate(
+            results, start=1):
 
         print(f"\nResult {index}")
         print("Address Book:", book_name)
@@ -264,7 +300,7 @@ def display_search_results(results):
     print(f"\nTotal matching contacts: {len(results)}")
 
 
-# Display details of one contact
+# Display a single contact
 def display_contact(contact):
 
     print("\n----- Contact Details -----")
